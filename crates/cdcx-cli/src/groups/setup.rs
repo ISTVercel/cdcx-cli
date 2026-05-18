@@ -33,7 +33,10 @@ fn prompt(label: &str) -> String {
     print!("{}", label);
     io::stdout().flush().unwrap();
     let mut input = String::new();
-    io::stdin().read_line(&mut input).unwrap();
+    if let Err(e) = io::stdin().read_line(&mut input) {
+        eprintln!("Failed to read input from stdin: {}", e);
+        std::process::exit(1);
+    }
     input.trim().to_string()
 }
 
